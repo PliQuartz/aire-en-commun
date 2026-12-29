@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>L’aire en commun · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="aire.js" defer></script>
+<script src="atelier.js" defer></script>
+</head>
+<body id="en">
+<a class="saut" href="#atelier" data-en="Skip to the experiment">Aller à la manipulation</a>
+<header>
+  <span class="marque">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#006657"/>
+      <path d="M25 1L31 7 25 13 19 7Z" fill="none" stroke="#a83c19" stroke-width="2"/>
+      <path d="M7 18L14 31H0Z" fill="#214e9a"/><path d="M25 18V31M18 25H32" fill="none" stroke="#71346d" stroke-width="3"/></svg>
+    PliQuartz
+  </span>
+  <div class="actions">
+    <button id="repartir" data-en="Start over">Recommencer</button>
+    <button class="langue" id="langue" lang="en">English</button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <h1 id="titre" data-en="Pooling area estimates">L’aire en commun</h1>
+    <p data-en="Four grids measure the same shape. Who gets closer to its true area by taking the average?">Quatre grilles mesurent la même figure. Qui se rapproche de l’aire exacte en prenant la moyenne ?</p>
+  </div>
+  <noscript><p>Activez JavaScript ou ouvrez <a href="defi.html">le défi papier</a>. <span lang="en">Turn on JavaScript or open the <a href="challenge.html">paper challenge</a>.</span></p></noscript>
+
+  <section class="banc" id="atelier" tabindex="-1" aria-labelledby="titre" hidden>
+    <figure>
+      <div class="ligne haut">
+        <span class="etiquette" id="carte"></span>
+        <label class="isoler"><span data-en="Show">Voir</span>
+          <select id="filtre" autocomplete="off">
+            <option value="*" data-en="All grids">Toutes les grilles</option>
+            <option value="A" data-en="A · Circles">A · Disques</option>
+            <option value="B" data-en="B · Diamonds">B · Losanges</option>
+            <option value="C" data-en="C · Triangles">C · Triangles</option>
+            <option value="D" data-en="D · Crosses">D · Croix</option>
+          </select>
+        </label>
+      </div>
+      <svg id="plan" viewBox="0 0 568 490" role="img" aria-labelledby="nomPlan descriptionPlan"></svg>
+      <figcaption>
+        <div id="cle"></div>
+        <p id="notePlan"></p>
+      </figcaption>
+      <div id="mouvement" hidden>
+        <div class="ligne"><label for="pas" id="nomPas"></label><strong id="distance"></strong></div>
+        <input id="pas" autocomplete="off" type="range" min="-32" max="0" step="1" value="0" aria-describedby="conduite">
+        <div class="arrets" id="arrets">
+          <button type="button" id="gauche"></button>
+          <button type="button" id="milieu"></button>
+          <button type="button" id="droite"></button>
+        </div>
+        <p class="petit" id="conduite"></p>
+      </div>
+      <div id="repere" hidden>
+        <div class="ligne"><span data-en="Average − true area">Moyenne − aire exacte</span><strong id="signe"></strong></div>
+        <svg id="axe" viewBox="0 0 350 40" aria-hidden="true">
+          <path d="M5 11H345 M25 5V17 M75 5V17 M125 5V17 M225 5V17 M275 5V17 M325 5V17" fill="none" stroke="#90a99e"/>
+          <rect id="barre" fill="#a83c19" x="175" y="6" width="0" height="10"/>
+          <path d="M175 0V21" stroke="#113c37" stroke-width="2.5"/>
+          <g text-anchor="middle" fill="#465d5c" font-size="13">
+            <text x="25" y="35">−3</text><text x="75" y="35">−2</text><text x="125" y="35">−1</text>
+            <text x="175" y="35" font-weight="bold">0</text>
+            <text x="225" y="35">+1</text><text x="275" y="35">+2</text><text x="325" y="35">+3</text>
+          </g>
+        </svg>
+      </div>
+    </figure>
+
+    <div class="console">
+      <div id="reglages" hidden>
+        <label for="cas" data-en="Explore">Explorer</label>
+        <select id="cas" autocomplete="off">
+          <option value="grilles" data-en="K → Q · Slide the grids left">K → Q · Grilles à gauche</option>
+          <option value="contour" data-en="K → Q · Move the outline right">K → Q · Contour à droite</option>
+          <option value="ensemble" data-en="K → M · Move both together">K → M · Déplacer le tout</option>
+          <option value="V" data-en="V · Point at the corner">V · Point au sommet</option>
+          <option value="T" data-en="T · Shorter sides">T · Côtés plus courts</option>
+          <option value="R" data-en="R · Unequal sides">R · Côtés inégaux</option>
+          <option value="S" data-en="S · Square">S · Carré</option>
+          <option value="G32" data-en="G32 · Rotate 3.58°">G32 · Rotation de 3,58°</option>
+          <option value="G8" data-en="G8 · Rotate 14.25°">G8 · Rotation de 14,25°</option>
+        </select>
+        <label for="bord" data-en="On an edge">Sur le bord</label>
+        <select id="bord" autocomplete="off">
+          <option value="2" data-en="Count once · original rule">Compter 1 · règle initiale</option>
+          <option value="1" data-en="Count half · challenge">Compter ½ · défi</option>
+          <option value="0" data-en="Ignore · comparison">Exclure · comparaison</option>
+        </select>
+      </div>
+      <div class="vrai">
+        <span class="etiquette" data-en="True area">Aire exacte</span>
+        <span id="exact"></span>
+      </div>
+      <div id="resultats" tabindex="-1" hidden>
+        <div class="ligne mesure">
+          <div><p class="etiquette" data-en="Average">Moyenne</p><p id="valeur"></p></div>
+          <p id="detail"></p>
+        </div>
+        <table role="table">
+          <caption class="hors" data-en="Each estimate and its absolute error before and after pooling, in square units.">Estimation et distance à l’aire exacte avant et après la mise en commun, en unités carrées.</caption>
+          <thead role="rowgroup"><tr role="row">
+            <th role="columnheader" scope="col" data-en="Grid">Grille</th><th role="columnheader" scope="col" data-en="Estimate">Mesure</th>
+            <th role="columnheader" scope="col"><span data-en="My error">Mon écart</span><br><span data-en="alone">seul</span></th>
+            <th role="columnheader" scope="col"><span data-en="My error">Mon écart</span><br><span data-en="pooled">à quatre</span></th>
+            <th role="columnheader" scope="col" data-en="I am…">Je suis…</th>
+          </tr></thead>
+          <tbody id="lignes" role="rowgroup"></tbody>
+        </table>
+        <p id="bilan"></p>
+        <p id="analyse"></p>
+      </div>
+      <div id="journal" hidden></div>
+      <div id="depart">
+        <p class="etiquette" data-en="First prediction · K">Premier pari · K</p>
+        <h2 data-en="Would you take the average?">Prendriez-vous la moyenne ?</h2>
+        <p data-en="Each symbol represents one of four grids with a spacing of 1. Count its centres inside the triangle, including the edges. Each one is worth one square unit.">Chaque symbole désigne une grille de pas 1. Comptez ses centres dans le triangle, bord inclus. Chacun vaut une unité carrée.</p>
+        <p data-en="Now imagine pooling all four grids. Divide the total by four.">Imaginez maintenant les quatre grilles réunies. Divisez le total par quatre.</p>
+      </div>
+      <div id="suivant" hidden>
+        <p class="etiquette" data-en="Second prediction · Q">Deuxième pari · Q</p>
+        <p data-en="Keep the triangle fixed. Imagine sliding all the marks a quarter of a grid step to the left. Who would benefit from the average then?">Gardez le triangle fixe. Imaginez toutes les marques décalées d’un quart de pas vers la gauche. À qui la moyenne profiterait-elle alors ?</p>
+      </div>
+      <div id="choisir">
+        <fieldset>
+          <legend id="question"></legend>
+          <div id="paris" class="choix"></div>
+        </fieldset>
+        <button class="action" id="verifier"></button>
+        <button id="passer" class="texte" data-en="Continue without guessing">Continuer sans parier</button>
+      </div>
+      <div id="invitation" hidden>
+        <p class="etiquette" data-en="Your move">À vous de jouer</p>
+        <h2 data-en="Slide the grids to Q">Glissez les grilles jusqu’à Q</h2>
+        <p data-en="Drag the marks left or use the slider below the drawing. Watch the diagonal.">Tirez les marques à gauche ou utilisez le curseur sous le dessin. Observez la diagonale.</p>
+      </div>
+      <div id="piste" hidden></div>
+    </div>
+  </section>
+  <div class="hors" role="status" id="annonce" aria-atomic="true"></div>
+
+  <div class="carnet">
+    <details id="regle">
+      <summary data-en="How to read the four grids">Lire les quatre grilles</summary>
+      <p data-en="One step is the distance between two adjacent A circles in a row. B sits half a step to the right of A, C half a step above it, D both. Use Show to isolate a symbol. This only changes the drawing.">Un pas sépare deux disques A voisins sur une ligne. B se place un demi-pas à droite de A, C un demi-pas plus haut et D cumule les deux. Utilisez Voir pour isoler un symbole. Seul le dessin change.</p>
+      <p data-en="Each grid uses one point per unit square. Together they form a grid spaced ½ apart in both directions. Each point, including the original ones, now represents ¼ of a square unit.">Une grille pose un point par carré unité. Ensemble, les quatre forment une grille de pas ½ dans les deux directions. Chaque point, même ancien, représente alors ¼ d’unité carrée.</p>
+      <p data-en="Subtract the true area from an estimate and ignore the sign. If this distance shrinks when you replace the estimate with the average, that grid benefits. A tie means the distance stays the same.">Soustrayez l’aire exacte d’une mesure et oubliez le signe. Si cette distance diminue en remplaçant la mesure par la moyenne, la grille y gagne. À égalité, l’écart ne change pas.</p>
+      <p data-en="Tab moves between controls. Space or Enter selects a prediction. Use the slider’s arrow keys for one tick at a time. Switching languages keeps your place.">Tab passe d’une commande à l’autre. Espace ou Entrée sélectionne un pari. Sur le curseur, les flèches avancent d’un cran. Changer de langue conserve votre essai.</p>
+    </details>
+    <details id="lecture">
+      <summary data-en="Check the drawing row by row">Vérifier le dessin ligne par ligne</summary>
+      <p id="coord"></p>
+      <p id="noticeLignes"></p>
+      <pre id="releve"></pre>
+    </details>
+    <details id="defi">
+      <summary data-en="Paper challenge · Half a point on the edge">Défi papier · Un demi-point sur le bord</summary>
+      <p data-en="A centre on an edge gets half the weight of an interior centre. Count each corner only once. Try this on U, then predict the result on V before counting it. Will the same rule work twice?">Un centre sur le bord vaut la moitié d’un centre intérieur. Comptez chaque sommet une seule fois. Essayez sur U puis prédisez le résultat de V avant de compter. La même règle fonctionnera-t-elle deux fois ?</p>
+      <p><a id="feuille" href="defi.html" data-en="Open the A4 worksheet without answers">Ouvrir la feuille A4 sans corrigé</a></p>
+      <p id="rejouer" hidden data-en="To check, choose Slide the grids left, stop at U and set On an edge to Count half. Choose V and select Count half again. Compare the edge counts and the errors.">Pour vérifier, choisissez Grilles à gauche, arrêtez-vous en U et réglez Sur le bord sur Compter ½. Choisissez V et à nouveau Compter ½. Comparez le nombre de centres sur le bord et les écarts.</p>
+    </details>
+    <details id="serie" hidden>
+      <summary data-en="The failed prediction · What if we rotate the triangle?">La prévision réfutée · Et si on tournait le triangle ?</summary>
+      <p data-en="I expected a majority of estimates to get worse even after a 3.58° turn. I tested 32 horizontal and 32 vertical shifts together, giving 1,024 groups of four. Each square below is one group. Darker squares mean more estimates got worse.">Je prévoyais qu’une majorité des mesures se dégraderaient encore après une rotation de 3,58°. J’ai croisé 32 décalages horizontaux et 32 verticaux, soit 1 024 groupes de quatre mesures. Chaque case représente un groupe. Plus elle est sombre, plus de mesures s’éloignent de la cible.</p>
+      <div id="palette"></div>
+      <div id="atlas"></div>
+      <table role="table" class="distribution"><caption data-en="Groups by number of estimates that got worse">Groupes selon le nombre de mesures dégradées</caption>
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" data-en="Worse">Plus loin</th><th role="columnheader" scope="col">0</th><th role="columnheader" scope="col">1</th><th role="columnheader" scope="col">2</th><th role="columnheader" scope="col">3</th></tr></thead>
+        <tbody role="rowgroup" id="histogramme"></tbody>
+      </table>
+      <p data-en="At 3.58°, only 1,041 of 4,096 estimates got worse. The majority disappeared, even though the mean absolute error still fell. With continuous uniform shifts and equal weights, the exact share is 2,118,503/8,405,000, about 25.21%.">À 3,58°, seules 1 041 des 4 096 mesures s’éloignent. La majorité disparaît, même si l’écart moyen diminue toujours. Pour des décalages continus uniformes et des poids égaux, la proportion exacte vaut 2 118 503/8 405 000, soit environ 25,21 %.</p>
+      <p data-en="At 14.25°, the number of groups with three losses rises from 100 to 305. Counting groups changes the comparison. An isolated drawing cannot tell you how frequent an outcome is.">À 14,25°, le nombre de groupes avec trois pertes passe de 100 à 305. Compter les groupes change la comparaison. Un dessin isolé ne dit rien de sa fréquence.</p>
+      <p class="petit" data-en="Both legs are 4.5 steps. The origin of A is ((4i + 1)/256, (4j + 2)/256), with i and j from 0 to 31 increasing right and up. These are fixed shifts. Ties count in the denominator. The examples above are separate from the sample. Angles and percentages are rounded.">Les côtés de l’angle droit valent 4,5. L’origine de A est ((4i + 1)/256, (4j + 2)/256) pour i et j de 0 à 31, croissants à droite et vers le haut. Les décalages sont fixes. Les égalités restent au dénominateur. Les exemples du haut sont distincts de cet échantillon. Les angles et pourcentages sont arrondis.</p>
+    </details>
+    <details id="raison" hidden>
+      <summary data-en="Can all four grids lose?">Les quatre grilles peuvent-elles toutes perdre ?</summary>
+      <p data-en="The average lies between the smallest and largest estimates. At least one of those extremes is as far from the true area as the average, or farther. So at most three estimates can get strictly worse.">La moyenne est entre la plus petite et la plus grande mesure. Au moins une de ces deux extrêmes est aussi loin ou plus loin de l’aire exacte que la moyenne. Trois mesures au maximum peuvent donc se dégrader strictement.</p>
+      <p data-en="Errors with opposite signs can cancel. The absolute value of the average error cannot exceed the average of the four absolute errors. This does not guarantee a benefit for any particular grid.">Des erreurs de signes opposés peuvent se compenser. La valeur absolue de leur moyenne ne dépasse pas la moyenne de leurs valeurs absolues. Cela ne garantit aucun gain pour une grille donnée.</p>
+    </details>
+  </div>
+</main>
+<footer>
+  <span>PliQuartz · <span data-en="Offline geometry lab">Atelier de géométrie hors ligne</span></span>
+  <div class="actions">
+    <a href="notice.html" id="guide" data-en="Guide">Notice</a>
+    <a href="corrige.html" id="preuve" data-en="Proof and answers">Preuve et corrigé</a>
+    <a href="https://github.com/PliQuartz/aire-en-commun" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://github.com/PliQuartz/aire-en-commun/releases/download/v1.0.0/aire-en-commun-1.0.0.zip" target="_blank" rel="noopener noreferrer">ZIP 1.0.0</a>
+    <button class="langue" id="langueBas" lang="en">English</button>
+  </div>
+</footer>
+</body>
+</html>

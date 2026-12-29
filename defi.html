@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Un demi-point sur le bord · PliQuartz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:850px;font:1rem/1.4 "Segoe UI",Arial,sans-serif;color:#122f30;background:#fffefa}
+header,article,.ligne,footer,.choix,.cle{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+header,footer{border-top:2px solid #133f38;padding-top:.55rem}
+header,.cle{flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1,h2{font:normal 2.3rem/1.08 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.65rem}
+.cle{gap:.9em;font-size:.94rem;font-weight:700}
+.cle svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.25em}
+svg{display:block;fill:currentColor}
+.cle svg{display:inline-block}
+.intro{margin:.7rem 0 1rem}
+.intro p+p{margin-top:.35rem}
+article{border-block-start:1px solid #859e97;padding:.7rem 0;break-inside:avoid}
+article>svg{width:48%;flex:none}
+.cases{flex:1;min-width:0}
+.cases p{margin-top:.35rem;font-size:.92rem}
+.ligne{margin-top:.72rem;align-items:end}
+i{flex:none;width:29%;height:1.28em;border-bottom:1px solid #3d665e}
+.choix{gap:.65rem;flex-wrap:wrap;justify-content:start;padding:.7rem .45rem;border-block:1px solid #859e97;background:#ecf3ed}
+.choix span:before{display:inline-block;content:"";border:1px solid #405850;width:.75em;height:.75em;margin-right:.39em}
+article+div+article{border:0}
+.bilan{border-top:1px solid #859e97;padding-top:.65rem}
+.reponse{height:1.85rem;border-bottom:1px solid #91a6a0}
+footer{margin-top:1.35rem;font-size:.87rem}
+@media screen and (max-width:670px){
+ body{padding:14px}h1{font-size:2rem}article{flex-direction:column;align-items:start}
+ article>svg{width:min(100%,420px);margin:auto}.cases{width:100%}
+ .ligne{margin-top:.52rem}i{width:25%}
+}
+@page{size:A4 portrait;margin:10mm 12mm}
+@media print{
+ body{background:white;width:100%;max-width:none;padding:0;font:10.6pt/1.3 Arial,sans-serif}
+ header,footer{padding-top:2mm}
+ h1{font-size:23pt}h2{font-size:15pt}
+ .intro{margin:2.6mm 0 3.2mm}.intro p+p{margin-top:1.5mm}
+ article{gap:6mm;padding:2.1mm 0}
+ article>svg{width:82mm;height:82mm}
+ .cases p{font-size:9.6pt;margin-top:1.2mm}
+ .ligne{margin-top:3.1mm}
+ .choix{padding:2.6mm 1mm;gap:2.5mm}
+ .bilan{padding-top:2.2mm}.reponse{height:7mm}footer{margin-top:4mm}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Un demi-point sur le bord</h1>
+<div class="cle" role="img" aria-label="A disque, B losange, C triangle, D croix"><span><svg aria-hidden="true" viewBox="-2.4 -2.4 4.8 4.8"><circle r="1.42"/></svg>A</span><span><svg aria-hidden="true" viewBox="-2.4 -2.4 4.8 4.8"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></svg>B</span><span><svg aria-hidden="true" viewBox="-2.4 -2.4 4.8 4.8"><path d="M0 -1.85L1.6 .925H-1.6Z"/></svg>C</span><span><svg aria-hidden="true" viewBox="-2.4 -2.4 4.8 4.8"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></svg>D</span></div>
+</header>
+<main>
+<div class="intro">
+<p>Un pas sépare deux disques voisins sur une même ligne. Les quatre grilles sont décalées d’un demi-pas. Les deux longueurs indiquées sont les côtés de l’angle droit.</p>
+<p>Sur U, comptez toutes les formes. Un centre strictement intérieur vaut 1. Un centre sur le trait vaut ½, même au sommet. Comptez chaque centre une seule fois.</p>
+<p><b>Estimation à quatre = (N + E ÷ 2) ÷ 4.</b> Comparez à l’aire exacte, base × hauteur ÷ 2. Gardez les décimales.</p>
+</div>
+<article>
+<svg class="carte" viewBox="0 0 120 120" role="img" aria-label="Triangle U · 4,5 × 4,5. A commence à ¼ de pas du coin sur chaque axe. Depuis ce point, ajouter ½ vers la droite pour B, ½ vers le haut pour C et les deux pour D. Répéter à pas entiers.">
+<polygon points="15,105 105,105 15,15" fill="#deeee7" stroke="currentColor" stroke-width=".42"/>
+<g transform="translate(10 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 110)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 110)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 110)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 110)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 110)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 110)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(10 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(20 100)"><circle r="1.42"/></g>
+<g transform="translate(30 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(40 100)"><circle r="1.42"/></g>
+<g transform="translate(50 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(60 100)"><circle r="1.42"/></g>
+<g transform="translate(70 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(80 100)"><circle r="1.42"/></g>
+<g transform="translate(90 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(100 100)"><circle r="1.42"/></g>
+<g transform="translate(110 100)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(10 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 90)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 90)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 90)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 90)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 90)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 90)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(10 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(20 80)"><circle r="1.42"/></g>
+<g transform="translate(30 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(40 80)"><circle r="1.42"/></g>
+<g transform="translate(50 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(60 80)"><circle r="1.42"/></g>
+<g transform="translate(70 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(80 80)"><circle r="1.42"/></g>
+<g transform="translate(90 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(100 80)"><circle r="1.42"/></g>
+<g transform="translate(110 80)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(10 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 70)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 70)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 70)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 70)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 70)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 70)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(10 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(20 60)"><circle r="1.42"/></g>
+<g transform="translate(30 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(40 60)"><circle r="1.42"/></g>
+<g transform="translate(50 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(60 60)"><circle r="1.42"/></g>
+<g transform="translate(70 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(80 60)"><circle r="1.42"/></g>
+<g transform="translate(90 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(100 60)"><circle r="1.42"/></g>
+<g transform="translate(110 60)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(10 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 50)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 50)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 50)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 50)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 50)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 50)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(10 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(20 40)"><circle r="1.42"/></g>
+<g transform="translate(30 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(40 40)"><circle r="1.42"/></g>
+<g transform="translate(50 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(60 40)"><circle r="1.42"/></g>
+<g transform="translate(70 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(80 40)"><circle r="1.42"/></g>
+<g transform="translate(90 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(100 40)"><circle r="1.42"/></g>
+<g transform="translate(110 40)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(10 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 30)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 30)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 30)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 30)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 30)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 30)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(10 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(20 20)"><circle r="1.42"/></g>
+<g transform="translate(30 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(40 20)"><circle r="1.42"/></g>
+<g transform="translate(50 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(60 20)"><circle r="1.42"/></g>
+<g transform="translate(70 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(80 20)"><circle r="1.42"/></g>
+<g transform="translate(90 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(100 20)"><circle r="1.42"/></g>
+<g transform="translate(110 20)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(10 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(20 10)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(30 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(40 10)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(50 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(60 10)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(70 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(80 10)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(90 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(100 10)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(110 10)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+</svg>
+<div class="cases"><h2>Triangle U · 4,5 × 4,5</h2><p>A commence à ¼ de pas du coin sur chaque axe.</p>
+<div class="ligne"><span>Centres intérieurs N</span><i></i></div><div class="ligne"><span>Centres sur le bord E</span><i></i></div><div class="ligne"><span>Aire exacte</span><i></i></div><div class="ligne"><span>Estimation à quatre</span><i></i></div><div class="ligne"><span>Écart sans signe</span><i></i></div></div>
+</article>
+<div class="choix"><b>Avant de compter sur V, je prévois une estimation</b><span>trop petite</span><span>exacte</span><span>trop grande</span></div>
+<article>
+<svg class="carte" viewBox="0 0 120 120" role="img" aria-label="Triangle V · 4 × 4. Un disque A tombe sur le coin de l’angle droit. Depuis ce point, ajouter ½ vers la droite pour B, ½ vers le haut pour C et les deux pour D. Répéter à pas entiers.">
+<polygon points="15,105 95,105 15,25" fill="#deeee7" stroke="currentColor" stroke-width=".42"/>
+<g transform="translate(5 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 115)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 115)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 115)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 115)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 115)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 115)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(5 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(15 105)"><circle r="1.42"/></g>
+<g transform="translate(25 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(35 105)"><circle r="1.42"/></g>
+<g transform="translate(45 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(55 105)"><circle r="1.42"/></g>
+<g transform="translate(65 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(75 105)"><circle r="1.42"/></g>
+<g transform="translate(85 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(95 105)"><circle r="1.42"/></g>
+<g transform="translate(105 105)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(5 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 95)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 95)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 95)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 95)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 95)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 95)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(5 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(15 85)"><circle r="1.42"/></g>
+<g transform="translate(25 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(35 85)"><circle r="1.42"/></g>
+<g transform="translate(45 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(55 85)"><circle r="1.42"/></g>
+<g transform="translate(65 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(75 85)"><circle r="1.42"/></g>
+<g transform="translate(85 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(95 85)"><circle r="1.42"/></g>
+<g transform="translate(105 85)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(5 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 75)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 75)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 75)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 75)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 75)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 75)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(5 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(15 65)"><circle r="1.42"/></g>
+<g transform="translate(25 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(35 65)"><circle r="1.42"/></g>
+<g transform="translate(45 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(55 65)"><circle r="1.42"/></g>
+<g transform="translate(65 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(75 65)"><circle r="1.42"/></g>
+<g transform="translate(85 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(95 65)"><circle r="1.42"/></g>
+<g transform="translate(105 65)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(5 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 55)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 55)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 55)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 55)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 55)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 55)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(5 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(15 45)"><circle r="1.42"/></g>
+<g transform="translate(25 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(35 45)"><circle r="1.42"/></g>
+<g transform="translate(45 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(55 45)"><circle r="1.42"/></g>
+<g transform="translate(65 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(75 45)"><circle r="1.42"/></g>
+<g transform="translate(85 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(95 45)"><circle r="1.42"/></g>
+<g transform="translate(105 45)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(5 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 35)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 35)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 35)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 35)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 35)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 35)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(5 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(15 25)"><circle r="1.42"/></g>
+<g transform="translate(25 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(35 25)"><circle r="1.42"/></g>
+<g transform="translate(45 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(55 25)"><circle r="1.42"/></g>
+<g transform="translate(65 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(75 25)"><circle r="1.42"/></g>
+<g transform="translate(85 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(95 25)"><circle r="1.42"/></g>
+<g transform="translate(105 25)"><path d="M0 -1.48L1.48 0 0 1.48 -1.48 0Z" fill="white" stroke="currentColor" stroke-width=".55"/></g>
+<g transform="translate(5 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(15 15)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(25 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(35 15)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(45 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(55 15)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(65 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(75 15)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(85 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+<g transform="translate(95 15)"><path d="M0 -1.85L1.6 .925H-1.6Z"/></g>
+<g transform="translate(105 15)"><path d="M-1.55 0H1.55M0 -1.55V1.55" fill="none" stroke="currentColor" stroke-width=".65"/></g>
+</svg>
+<div class="cases"><h2>Triangle V · 4 × 4</h2><p>Un disque A tombe sur le coin de l’angle droit.</p>
+<div class="ligne"><span>Centres intérieurs N</span><i></i></div><div class="ligne"><span>Centres sur le bord E</span><i></i></div><div class="ligne"><span>Aire exacte</span><i></i></div><div class="ligne"><span>Estimation à quatre</span><i></i></div><div class="ligne"><span>Écart sans signe</span><i></i></div></div>
+</article>
+<div class="bilan"><b>Échangez vos relevés.</b> Le demi-point suffit-il dans les deux cas ? Montrez un centre qui permet de contrôler votre décompte.
+<div class="reponse"></div></div>
+</main>
+<footer><span>PliQuartz · L’aire en commun</span><span>U / V · A4</span></footer>
+</body>
+</html>

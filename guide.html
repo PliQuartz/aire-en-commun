@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Guide · Pooling area estimates · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lecture.css">
+</head>
+<body id="haut">
+<a class="saut" href="#lecture">Skip to text</a>
+<header><span class="nom"><i aria-hidden="true">● ◇ ▲ +</i> PliQuartz</span><a class="langue" lang="fr" hreflang="fr" href="notice.html">Français</a><nav><a class="retour" href="index.html#en">← Experiment</a><a href="challenge.html">A4 challenge</a><a href="answers.html">Proof and answers</a></nav></header>
+<main id="lecture"><p class="rubrique">Guide</p><h1>Pooling area estimates</h1>
+<nav aria-label="Contents" class="index"><a href="#p1">Try the experiment</a>
+<a href="#p2">Reproduce the results</a></nav>
+<p><strong>Four grids measure one triangle. Would you trade your own estimate for their average?</strong> Make a prediction, slide the marks and decide whether you would still take that deal.</p>
+<h2 id="p1">Try the experiment</h2>
+<p>Keep the files together and open <code>index.html</code> in a browser. Choose <strong>English</strong> or append <code>#en</code> to the address. No installation, account, network connection or saved session is needed. The two printable worksheets each work as a single file without scripts.</p>
+<ol>
+<li><strong>K.</strong> Each symbol belongs to one of four square grids, A to D. Adjacent circles in a row are one step apart. Count centres inside the triangle, including its edges. Each counts as one square unit on its own grid. Use <strong>Show</strong> to isolate a symbol. The true area is 4.5 × 4.5 ÷ 2. Which estimates would be closer if replaced with the average? Pick any combination, or choose <strong>No grid</strong>. Check your guess.</li>
+<li><strong>Q.</strong> Predict again before sliding every mark a quarter step to the left. Unlock the slider, then drag the drawing, choose <strong>Q · ¼</strong> or press Home on the slider. The table compares your absolute error alone and after pooling. The bar shows which side of the true area the average falls on. Keep an eye on the diagonal.</li>
+<li><strong>Can you undo it?</strong> Select <strong>U · ⅛</strong>, then press a slider arrow once. Try the opposite direction. Compare <strong>Move the outline right</strong> with <strong>Move both together</strong>. Each path starts at K. Take it to the far end before drawing a conclusion.</li>
+<li><strong>A fresh challenge.</strong> Set the experiment aside. Complete <a href="challenge.html">Half a point on the edge</a> on screen or print it on A4. Predict V before counting it. To check U on screen, select <strong>Slide the grids left</strong>, then <strong>U · ⅛</strong> and <strong>Count half</strong>. Select <strong>V</strong> and choose <strong>Count half</strong> again. Changing the figure restores the original edge rule.</li>
+</ol>
+<p>Use Tab, Enter or Space. Each prediction can be skipped. <strong>Start over</strong> clears both. Switching languages keeps the current trial. After <strong>Back</strong>, a page restored from memory keeps its state. A rebuilt document starts a fresh K with the answers hidden. The page saves nothing in the browser.</p>
+<p><a href="answers.html">Open the proof and answers in English</a> after your trial. It includes the failed prediction for a small rotation. The counts concern these four interleaved grids with equal weights. They say nothing about arbitrary sampling schemes or the accuracy of a physical instrument.</p>
+<h2 id="p2">Reproduce the results</h2>
+<p>From this folder, with Python 3.10 or later and its standard library. The optional JavaScript checks use Node.js. No dependencies to install. All commands read the included files without modifying them.</p>
+<pre><code class="language-text">python -B quart.py --verifier
+python -B compter.py --verifier
+python -B decouper.py --verifier
+python -B verifier.py
+</code></pre>
+<div class="matrice" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th scope="col">Files</th>
+<th scope="col">What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row"><a href="cartes.csv">cartes.csv</a> · <a href="quart.py">quart.py</a></th>
+<td>17 examples and 315 settings checked by rational scanlines</td>
+</tr>
+<tr>
+<th scope="row"><a href="placements.csv">placements.csv</a> · <a href="compter.py">compter.py</a></th>
+<td>11 conditions, 45,056 individual estimates</td>
+</tr>
+<tr>
+<th scope="row"><a href="continu.csv">continu.csv</a> · <a href="decouper.py">decouper.py</a></th>
+<td>2,105 polygonal regions with exact weights</td>
+</tr>
+<tr>
+<th scope="row"><a href="verifier.py">verifier.py</a></th>
+<td>Independent check of counts and regions for the rotation study</td>
+</tr>
+<tr>
+<th scope="row"><a href="aire.js">aire.js</a> · <a href="verifier.cjs">verifier.cjs</a></th>
+<td>Compare the browser’s geometry with the Python results</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">node verifier.cjs
+python -B quart.py --tous | node verifier.cjs --tous
+python -B compter.py --brut | node verifier.cjs --serie
+</code></pre>
+<p>For raw CSV, run <code>python -B quart.py --tous</code>, <code>python -B compter.py --brut</code> or <code>python -B decouper.py --detail</code>. View fractions as text. To report a discrepancy, include the figure, motion, slider tick, edge rule and four estimates.</p>
+</main>
+<footer><a class="retour" href="index.html#en">← Experiment</a><a href="challenge.html">A4 challenge</a><a href="answers.html">Proof and answers</a><a href="#haut">Back to top ↑</a></footer>
+</body>
+</html>

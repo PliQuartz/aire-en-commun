@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Notice · L’aire en commun · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lecture.css">
+</head>
+<body id="haut">
+<a class="saut" href="#lecture">Aller au texte</a>
+<header><span class="nom"><i aria-hidden="true">● ◇ ▲ +</i> PliQuartz</span><a class="langue" lang="en" hreflang="en" href="guide.html">English</a><nav><a class="retour" href="index.html">← Atelier</a><a href="defi.html">Défi A4</a><a href="corrige.html">Preuve et corrigé</a></nav></header>
+<main id="lecture"><p class="rubrique">Notice</p><h1>L’aire en commun</h1>
+<nav aria-label="Sommaire" class="index"><a href="#p1">Faire l’essai</a>
+<a href="#p2">Refaire les calculs</a></nav>
+<p><strong>Quatre grilles mesurent un triangle. Échangeriez-vous votre mesure contre leur moyenne ?</strong> Faites un pari, déplacez les marques puis décidez si vous feriez encore le même choix.</p>
+<h2 id="p1">Faire l’essai</h2>
+<p>Gardez les fichiers ensemble et ouvrez <code>index.html</code> dans un navigateur. L’atelier fonctionne sans installation, compte ni connexion. Chaque feuille A4 fonctionne seule, sans script.</p>
+<ol>
+<li><strong>K.</strong> Chaque symbole appartient à une grille carrée de A à D. Un pas sépare deux disques voisins sur une ligne. Comptez les centres dans le triangle, bord inclus. Chacun vaut une unité carrée sur sa grille. Utilisez <strong>Voir</strong> pour isoler un symbole. L’aire exacte vaut 4,5 × 4,5 ÷ 2. Quelles grilles réduiraient leur écart en adoptant la moyenne ? Sélectionnez une ou plusieurs lettres, ou <strong>Aucune grille</strong>. Vérifiez.</li>
+<li><strong>Q.</strong> Refaites un pari avant de déplacer toutes les marques d’un quart de pas vers la gauche. Débloquez le curseur, puis tirez les marques, choisissez <strong>Q · ¼</strong> ou appuyez sur Début lorsque le curseur est actif. Le tableau donne votre distance à l’aire exacte, seul puis à quatre. La barre montre de quel côté de la cible tombe la moyenne. Surveillez la diagonale.</li>
+<li><strong>Peut-on revenir en arrière ?</strong> Choisissez <strong>U · ⅛</strong>, puis avancez d’un seul cran avec une flèche du curseur. Essayez l’autre sens. Comparez <strong>Contour à droite</strong> et <strong>Déplacer le tout</strong>. Chaque trajet repart de K. Allez jusqu’au bout pour conclure.</li>
+<li><strong>Nouveau défi.</strong> Mettez l’atelier de côté. Remplissez <a href="defi.html">Un demi-point sur le bord</a> sur un brouillon ou sur la feuille imprimée en A4. Pariez sur V avant de le compter. Pour contrôler U à l’écran, sélectionnez <strong>Grilles à gauche</strong>, <strong>U · ⅛</strong> et <strong>Compter ½</strong>. Choisissez ensuite <strong>V</strong> et à nouveau <strong>Compter ½</strong>. Changer de figure rétablit la règle initiale.</li>
+</ol>
+<p>Utilisez Tab, Entrée ou Espace. On peut passer chaque pari. <strong>Recommencer</strong> efface les deux. Changer de langue conserve l’essai. Après <strong>Précédent</strong>, une page restaurée depuis la mémoire conserve ses réglages. Un document reconstruit reprend en K, réponses cachées. La page ne sauvegarde rien.</p>
+<p><a href="corrige.html">Ouvrir la preuve et les réponses en français</a> après l’essai. La preuve conserve la prévision réfutée sur la petite rotation. Les résultats concernent les quatre grilles emboîtées et leurs poids égaux. Ils ne préjugent ni d’autres méthodes d’échantillonnage ni de la précision d’un instrument réel.</p>
+<h2 id="p2">Refaire les calculs</h2>
+<p>Dans ce dossier, avec Python 3.10 ou ultérieur et sa bibliothèque standard. Les contrôles JavaScript facultatifs utilisent Node.js. Aucune bibliothèque à installer. Ces commandes lisent les fichiers fournis sans les modifier.</p>
+<pre><code class="language-text">python -B quart.py --verifier
+python -B compter.py --verifier
+python -B decouper.py --verifier
+python -B verifier.py
+</code></pre>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 1"><table>
+<thead>
+<tr>
+<th scope="col">Fichiers</th>
+<th scope="col">À vérifier</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row"><a href="cartes.csv">cartes.csv</a> · <a href="quart.py">quart.py</a></th>
+<td>17 exemples et 315 réglages contrôlés par intersections horizontales exactes</td>
+</tr>
+<tr>
+<th scope="row"><a href="placements.csv">placements.csv</a> · <a href="compter.py">compter.py</a></th>
+<td>11 conditions, 45 056 mesures individuelles</td>
+</tr>
+<tr>
+<th scope="row"><a href="continu.csv">continu.csv</a> · <a href="decouper.py">decouper.py</a></th>
+<td>2 105 régions polygonales de poids exacts</td>
+</tr>
+<tr>
+<th scope="row"><a href="verifier.py">verifier.py</a></th>
+<td>Contrôle indépendant des comptes et des régions de la série de rotations</td>
+</tr>
+<tr>
+<th scope="row"><a href="aire.js">aire.js</a> · <a href="verifier.cjs">verifier.cjs</a></th>
+<td>Comparer la géométrie de l’atelier aux résultats Python</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">node verifier.cjs
+python -B quart.py --tous | node verifier.cjs --tous
+python -B compter.py --brut | node verifier.cjs --serie
+</code></pre>
+<p>Pour les CSV bruts, lancez <code>python -B quart.py --tous</code>, <code>python -B compter.py --brut</code> ou <code>python -B decouper.py --detail</code>. Ouvrez les fractions comme texte. Pour signaler un écart, précisez la figure, le mouvement, le cran, la règle de bord et les quatre mesures.</p>
+</main>
+<footer><a class="retour" href="index.html">← Atelier</a><a href="defi.html">Défi A4</a><a href="corrige.html">Preuve et corrigé</a><a href="#haut">Haut de page ↑</a></footer>
+</body>
+</html>

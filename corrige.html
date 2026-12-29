@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Preuve et corrigé · L’aire en commun · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lecture.css">
+</head>
+<body id="haut">
+<a class="saut" href="#lecture">Aller au texte</a>
+<header><span class="nom"><i aria-hidden="true">● ◇ ▲ +</i> PliQuartz</span><a class="langue" lang="en" hreflang="en" href="answers.html">English</a><nav><a class="retour" href="index.html">← Atelier</a><a href="defi.html">Défi A4</a><a href="notice.html">Notice</a></nav></header>
+<main id="lecture"><p class="rubrique">Preuve et corrigé · L’aire en commun</p><h1>Compter ce que l’on perd</h1>
+<nav aria-label="Sommaire" class="index"><a href="#p1">Le quart de pas</a>
+<a href="#p5">Relire les données de l’atelier</a>
+<a href="#p6">Étude initiale des rotations</a>
+<a href="#p7">Ce que « plus juste » peut vouloir dire</a>
+<a href="#p8">Pourquoi 10, 10, 10 et 15 ?</a>
+<a href="#p10">Le contrôle que le bord peut renverser</a>
+<a href="#p11">Orientation et échantillonnage</a>
+<a href="#p14">Refaire le découpage exact</a></nav>
+<p class="info">Sur petit écran, faites défiler les tableaux sur le côté. Au clavier, utilisez Tab puis les flèches.</p>
+<p><a href="index.html">Retour à la manipulation</a> · <a href="answers.html">English proof</a> · <a href="cartes.csv">Données de l’atelier</a> · <a href="placements.csv">Séries finies</a> · <a href="continu.csv">Fractions exactes</a></p>
+<p><strong>Corrigé.</strong> Pour faire vos deux paris et le <a href="defi.html">défi papier</a> sans connaître les réponses, commencez par la <a href="notice.html">notice</a>.</p>
+<h2 id="p1">Le quart de pas</h2>
+<p>K et Q mesurent le même triangle. Les deux côtés de l’angle droit valent 4,5. L’aire exacte vaut 81/8, soit 10,125. Chaque centre sur le bord compte en entier dans l’essai de départ. Les distances ci-dessous ne tiennent pas compte du signe de l’erreur.</p>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 1"><table>
+<thead>
+<tr>
+<th scope="col">Carte</th>
+<th scope="col">A · B · C · D</th>
+<th scope="col" class="right">Moyenne</th>
+<th scope="col" class="right">Moyenne moins aire exacte</th>
+<th scope="col">Grilles plus proches</th>
+<th scope="col">À égalité</th>
+<th scope="col">Plus loin</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">K</th>
+<td>10 · 10 · 10 · 6</td>
+<td class="right">9</td>
+<td class="right">−1,125</td>
+<td>D</td>
+<td>—</td>
+<td>ABC</td>
+</tr>
+<tr>
+<th scope="row">Q</th>
+<td>15 · 10 · 10 · 10</td>
+<td class="right">11,25</td>
+<td class="right">+1,125</td>
+<td>A</td>
+<td>—</td>
+<td>BCD</td>
+</tr>
+<tr>
+<th scope="row">M</th>
+<td>10 · 10 · 10 · 6</td>
+<td class="right">9</td>
+<td class="right">−1,125</td>
+<td>D</td>
+<td>—</td>
+<td>ABC</td>
+</tr>
+<tr>
+<th scope="row">T</th>
+<td>10 · 10 · 10 · 6</td>
+<td class="right">9</td>
+<td class="right">+1</td>
+<td>ABCD</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">R</th>
+<td>5 · 4 · 4 · 3</td>
+<td class="right">4</td>
+<td class="right">−0,6875</td>
+<td>D</td>
+<td>BC</td>
+<td>A</td>
+</tr>
+<tr>
+<th scope="row">S</th>
+<td>16 · 16 · 16 · 16</td>
+<td class="right">16</td>
+<td class="right">0</td>
+<td>—</td>
+<td>ABCD</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>Sur K, D passe de 4,125 à 1,125 d’erreur. Son gain de 3 compense exactement les trois pertes de 1. En Q, A passe de 4,875 à 1,125. Son gain de 3,75 dépasse les trois pertes de 1. <strong>La même erreur finale en valeur absolue cache un changement de signe, un autre bénéficiaire et un autre bilan moyen.</strong></p>
+<h3 id="p2">Retrouver les neuf centres sans écran</h3>
+<p>Dans un repère orienté à droite et en haut, placez le coin du triangle à l’origine. Prenez 16 mm pour un grand pas. Tracez les deux côtés de 72 mm. Sur K, placez un disque A à 6 mm à droite et 4 mm au-dessus du coin. Complétez par pas de 8 mm dans les deux sens. Sur la première ligne, alternez A et B. Au-dessus, alternez C et D. Revenez à A et B sur la suivante. Recopiez toutes les marques sur un calque. Déplacez le calque de 4 mm vers la gauche pour Q. La distance entre deux A d’une même ligne reste 16 mm.</p>
+<p>À la distance d vers la gauche, les centres possibles dans le triangle ont pour coordonnées</p>
+<pre><code class="language-text">x = 3/8 − d + i/2      y = 1/4 + j/2
+i, j entiers ≥ 0       0 ≤ d ≤ 1/4
+</code></pre>
+<p>Les indices négatifs sont hors du triangle. Les couples de parités (pair, pair), (impair, pair), (pair, impair), (impair, impair) désignent respectivement A, B, C, D. La condition x + y ≤ 4,5 équivaut à <strong>i + j ≤ 7,75 + 2d</strong>. Pour 0 ≤ d &lt; 1/8, les rangées contiennent 8, 7, …, 1 centres. Dès le huitième, la diagonale i + j = 8 ajoute neuf centres. Cinq ont deux indices pairs et quatre deux indices impairs. Aucun autre centre ne change de statut pendant ce trajet.</p>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 2"><table>
+<thead>
+<tr>
+<th scope="col">Crans depuis K</th>
+<th scope="col" class="right">Déplacement</th>
+<th scope="col" class="right">Strictement dedans</th>
+<th scope="col" class="right">Sur le bord</th>
+<th scope="col" class="right">Moyenne, bord inclus</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">15</th>
+<td class="right">15/128</td>
+<td class="right">36</td>
+<td class="right">0</td>
+<td class="right">9</td>
+</tr>
+<tr>
+<th scope="row">16 · U</th>
+<td class="right">1/8</td>
+<td class="right">36</td>
+<td class="right">9</td>
+<td class="right">11,25</td>
+</tr>
+<tr>
+<th scope="row">17</th>
+<td class="right">17/128</td>
+<td class="right">45</td>
+<td class="right">0</td>
+<td class="right">11,25</td>
+</tr>
+</tbody></table></div>
+<p>Déplacer le seul triangle de d à droite enlève aussi d à l’abscisse de chaque point par rapport au coin. Sur le trajet K → M, forme et marques se déplacent ensemble de 3/8 à droite et 1/8 vers le bas. Soustraire les coordonnées du coin annule le mouvement. Les 121 centres visibles, y compris ceux situés à l’extérieur, coïncident après alignement. M est une répétition volontaire de K.</p>
+<h3 id="p3">Défi U et V · un demi-point suffit-il ?</h3>
+<p>Cette règle supplémentaire a été essayée après l’étude des rotations. N désigne les centres strictement intérieurs et E ceux du bord. Un sommet appartient à deux côtés mais compte une seule fois. Le poids w d’un centre du bord est appliqué sur sa grille avant de calculer la moyenne (N + wE) / 4.</p>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 3"><table>
+<thead>
+<tr>
+<th scope="col">Carte</th>
+<th scope="col" class="right">N</th>
+<th scope="col" class="right">E</th>
+<th scope="col" class="right">Aire exacte</th>
+<th scope="col" class="right">Bord exclu</th>
+<th scope="col" class="right">Demi-point</th>
+<th scope="col" class="right">Bord inclus</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">U</th>
+<td class="right">36</td>
+<td class="right">9</td>
+<td class="right">10,125</td>
+<td class="right">9</td>
+<td class="right">10,125</td>
+<td class="right">11,25</td>
+</tr>
+<tr>
+<th scope="row">V</th>
+<td class="right">21</td>
+<td class="right">24</td>
+<td class="right">8</td>
+<td class="right">5,25</td>
+<td class="right">8,25</td>
+<td class="right">11,25</td>
+</tr>
+</tbody></table></div>
+<p>Sur U, les neuf centres sont tous sur la diagonale. Le demi-point donne exactement (36 + 9/2)/4. Pour V, les côtés mesurent 4 et A tombe au sommet. En demi-pas, les points intérieurs satisfont i, j ≥ 1 et i + j ≤ 7. On trouve 6 + 5 + 4 + 3 + 2 + 1 = 21. Chacun des trois côtés porte neuf centres, sommets compris. Les trois sommets ont été comptés deux fois. Il reste donc 27 − 3 = 24 centres distincts sur le bord. <strong>Le demi-point donne 8,25 sur V, soit 0,25 de trop.</strong> Les poids exacts requis pour ces deux cartes sont respectivement 1/2 et 11/24. Aucun poids unique appliqué uniformément aux centres du bord ne peut être exact sur les deux.</p>
+<h3 id="p4">Trois contrôles de lecture</h3>
+<p><strong>T</strong> conserve le premier point de Q, avec deux côtés de longueur 4. Les mêmes 36 indices qu’en K sont retenus. Ici la cible est 8. Le compte seul ne permet donc pas de décider qui gagne sans connaître l’aire de référence.</p>
+<p><strong>R</strong> conserve le premier point de K. La base vaut 5/2 et la hauteur 15/4. La diagonale donne 3x + 2y ≤ 15/2, soit 13 + 12i + 8j ≤ 60. Le décompte par lignes donne 5, 4, 4 et 3. B et C gardent une distance de 11/16 à la cible 75/16. Sur le carré <strong>S</strong> de côté 4, avec les mêmes origines, l’égalité des quatre grilles correspond à l’exactitude.</p>
+<h2 id="p5">Relire les données de l’atelier</h2>
+<p><a href="quart.py">quart.py</a> coupe les polygones par des lignes horizontales en fractions exactes. <a href="aire.js">aire.js</a> utilise les coordonnées entières des centres et les inégalités des côtés. <a href="verifier.cjs">verifier.cjs</a> compare leurs mesures, leurs écarts et leurs verdicts. Les <a href="notice.html">commandes</a> couvrent 3 mouvements × 33 positions × 3 poids, plus 6 figures fixes × 3 poids, soit 315 réglages. Le vérificateur contrôle aussi les 121 centres à chacun des 99 placements mobiles. Des comptes égaux ne suffisent pas à établir la superposition. Le calcul des déplacements ne dépend pas des pixels.</p>
+<p>Dans <a href="cartes.csv">cartes.csv</a>, <code>tick</code> est le nombre de crans depuis K sur 32. Un cran déplace les marques ou le contour de 1/128 de pas. Pour M, il parcourt 1/32 de la translation commune. <code>edge</code> est le poids du bord, <code>inside</code> et <code>boundary</code> sont N et E. Les colonnes A à D donnent les mesures après pondération. <code>area</code> est la cible, <code>pooled</code> la moyenne, <code>mean_error_before</code> la moyenne des distances individuelles et <code>error_after</code> la distance commune. Les trois dernières colonnes classent les lettres. Un champ vide signifie qu’aucune grille n’est dans ce groupe.</p>
+<h2 id="p6">Étude initiale des rotations</h2>
+<p>La prévision, les mesures et les cinq figures de l’étude initiale sont conservées. Les dessins 1 à 5 correspondent dans l’ordre à <strong>Q, G32, G8, T et V</strong> avec le bord inclus. La carte Q retrouve donc un placement déjà étudié. La translation depuis K, le test des crans voisins et les règles de bord supplémentaires sont des vérifications distinctes des onze séries ci-dessous.</p>
+<h2 id="p7">Ce que « plus juste » peut vouloir dire</h2>
+<p>Appelons S l’aire réelle et A, B, C, D les quatre comptes. Chaque grille de pas 1 donne une estimation en unités carrées. Les quatre décalages d’un demi-pas fournissent exactement les quatre classes de parité d’une grille de pas ½. Chaque ancien point est conservé une fois. La densité quadruple. Le nombre de points <strong>dans</strong> la figure, lui, dépend du bord.</p>
+<p>La mesure finale F vaut (A + B + C + D)/4. Pour une table de compte N, on compare |N − S| et |F − S|. Une table perd si la seconde distance est strictement supérieure à la première.</p>
+<ul>
+<li><strong>Maximum de trois pertes.</strong> F reste dans l’intervalle des quatre mesures. Un des deux bouts est au moins aussi loin de S que F. Le raisonnement utilise les quatre comptes de même poids.</li>
+<li><strong>Moyenne des distances.</strong> Par l’inégalité triangulaire, 4|F − S| ≤ |A − S| + |B − S| + |C − S| + |D − S|. La baisse est stricte quand il y a des erreurs des deux signes. Une grande amélioration peut dépasser trois petites pertes.</li>
+<li><strong>Moyenne signée.</strong> La moyenne des quatre erreurs avec leur signe vaut exactement F − S. Elle reste donc inchangée si les quatre tables adoptent F. Remplacer cette moyenne par une moyenne de distances change la question.</li>
+</ul>
+<p>Ces affirmations portent sur un groupe avec quatre poids égaux. Elles ne garantissent aucune amélioration à une table prise isolément.</p>
+<h2 id="p8">Pourquoi 10, 10, 10 et 15 ?</h2>
+<p>Plaçons l’angle droit à l’origine, les côtés de longueur L vers la droite et vers le haut. Le point de départ de A est (x, y) avec 0 ≤ x,y &lt; ½. B ajoute (½, 0), C ajoute (0, ½), D ajoute (½, ½). Les déplacements suivants sont entiers. Hors de ce premier carré de pas 1, les déplacements négatifs placent les points hors du triangle.</p>
+<p>Pour une table dont le premier point est (u, v), écrivons les centres (u + i, v + j), avec i et j entiers positifs ou nuls. Dans le triangle, i + j ≤ L − u − v. Avec q la partie entière de la borne, on trouve q + 1 centres sur la ligne du bas, puis q, et ainsi de suite jusqu’à 1. Le compte vaut (q + 1)(q + 2)/2 pour q ≥ 0, et zéro sinon.</p>
+<p>Sur le dessin 1, x = ⅛, y = ¼ et L = 4,5. Les bornes entières sont 4, 3, 3, 3. La première grille donne 5 + 4 + 3 + 2 + 1 points, chacune des autres 4 + 3 + 2 + 1.</p>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 4"><table>
+<thead>
+<tr>
+<th scope="col">Position du premier point, s = x + y</th>
+<th scope="col" class="right">A</th>
+<th scope="col" class="right">B</th>
+<th scope="col" class="right">C</th>
+<th scope="col" class="right">D</th>
+<th scope="col" class="right">F</th>
+<th scope="col" class="right">Moyenne des distances avant</th>
+<th scope="col" class="right">Après</th>
+<th scope="col" class="right">Pertes</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">0 &lt; s ≤ ½</th>
+<td class="right">15</td>
+<td class="right">10</td>
+<td class="right">10</td>
+<td class="right">10</td>
+<td class="right">11,25</td>
+<td class="right">1,3125</td>
+<td class="right">1,125</td>
+<td class="right">3</td>
+</tr>
+<tr>
+<th scope="row">½ &lt; s &lt; 1</th>
+<td class="right">10</td>
+<td class="right">10</td>
+<td class="right">10</td>
+<td class="right">6</td>
+<td class="right">9</td>
+<td class="right">1,125</td>
+<td class="right">1,125</td>
+<td class="right">3</td>
+</tr>
+<tr>
+<th scope="row">s = 0, bords inclus</th>
+<td class="right">15</td>
+<td class="right">15</td>
+<td class="right">15</td>
+<td class="right">10</td>
+<td class="right">13,75</td>
+<td class="right">3,6875</td>
+<td class="right">3,625</td>
+<td class="right">1</td>
+</tr>
+</tbody></table></div>
+<p>Les deux premières régions ont la même aire dans le carré des décalages. L’origine isolée a une aire nulle. Si le décalage est uniforme et chaque table équiprobable, la fréquence des pertes vaut exactement 3/4. La moyenne des distances passe de <strong>39/32 à 9/8</strong>. Le gain moyen vaut 3/32. Dans la seconde région, l’égalité des moyennes coexiste avec trois pertes.</p>
+<p>La série finie donne 528 groupes dans la première région et 496 dans la seconde. On retrouve les 3 072 pertes sur 4 096. La moyenne avant réunion vaut cette fois 1 251/1 024. Il serait inexact d’attribuer la valeur 1,3125 du premier dessin à toute la série.</p>
+<h3 id="p9">Un facteur qui peut grandir</h3>
+<p>Pour L = n + ½ avec n entier au moins égal à 1, posons T = n(n + 1)/2. L’aire vaut T + ⅛. Pour 0 &lt; s ≤ ½, les comptes sont T + n + 1 et trois fois T. Pour ½ &lt; s &lt; 1, ils sont trois fois T et T − n. Dans les deux régions, les trois tables proches font une erreur de ⅛ et la grille commune fait une erreur de (2n + 1)/8.</p>
+<p>L’écart de ces trois tables est donc multiplié par <strong>2n + 1</strong>, ce qui donne 9 pour n = 4. Ce facteur peut être arbitrairement grand dans cette famille. L’erreur finale divisée par l’aire vaut pourtant 1/(2n + 1) et tend vers zéro. L’exemple met en évidence une perte par rapport à une mesure déjà très précise. Cette généralisation est une déduction algébrique. Le calcul de cette famille décrit uniquement ces quatre grilles. Les programmes joints sont bornés aux longueurs de l’expérience.</p>
+<h2 id="p10">Le contrôle que le bord peut renverser</h2>
+<p>Pour L = 4 et s &gt; 0, les comptes sont 10, 10, 10, 6 si s ≤ ½ et 10, 6, 6, 6 sinon. L’aire vaut 8. Toutes les distances passent de 2 à 1. C’est le dessin 4 dans le premier cas.</p>
+<p>Au dessin 5, x = y = 0. On compte les côtés. Les comptes deviennent 15, 10, 10, 10. F vaut 11,25 et l’écart final vaut 3,25. Trois tables perdent. <strong>Une position d’aire nulle peut être facile à choisir à la main.</strong> Ce contrôle de bord a été ajouté après la série. Il n’entre dans aucun de ses taux.</p>
+<h2 id="p11">Orientation et échantillonnage</h2>
+<p>Le protocole fixait avant calcul le triangle aligné, les rotations codées par k = 128, 64, 32, 16, 8, 6, 4, 3, 2 et le contrôle aligné de côtés 4. Les deux rotations décisives pour la prévision étaient k = 32 et k = 8. Les autres servent à décrire les variations. Aucun nouvel angle n’a été sélectionné pour corriger le verdict.</p>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 5"><table>
+<thead>
+<tr>
+<th scope="col" class="right">k</th>
+<th scope="col" class="right">Angle en degrés, arrondi</th>
+<th scope="col" class="right">Mesures dégradées sur 4 096</th>
+<th scope="col" class="right">Proportion continue, arrondie</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row" class="right">0</th>
+<td class="right">0</td>
+<td class="right">3 072</td>
+<td class="right">75,00 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">128</th>
+<td class="right">0,90</td>
+<td class="right">2 399</td>
+<td class="right">59,00 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">64</th>
+<td class="right">1,79</td>
+<td class="right">1 855</td>
+<td class="right">45,38 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">32</th>
+<td class="right">3,58</td>
+<td class="right">1 041</td>
+<td class="right">25,21 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">16</th>
+<td class="right">7,15</td>
+<td class="right">254</td>
+<td class="right">5,57 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">8</th>
+<td class="right">14,25</td>
+<td class="right">1 106</td>
+<td class="right">27,25 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">6</th>
+<td class="right">18,92</td>
+<td class="right">1 186</td>
+<td class="right">29,22 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">4</th>
+<td class="right">28,07</td>
+<td class="right">352</td>
+<td class="right">8,56 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">3</th>
+<td class="right">36,87</td>
+<td class="right">1 097</td>
+<td class="right">27,00 %</td>
+</tr>
+<tr>
+<th scope="row" class="right">2</th>
+<td class="right">53,13</td>
+<td class="right">1 114</td>
+<td class="right">27,00 %</td>
+</tr>
+</tbody></table></div>
+<p>Le code 0 désigne l’alignement. Pour k positif, le cosinus et le sinus valent (k² − 1)/(k² + 1) et 2k/(k² + 1). Le triangle tourne autour de l’angle droit. L’aire et les grilles restent fixes.</p>
+<p><strong>La prévision de robustesse à 3,58° est rejetée.</strong> La distance moyenne sur les 4 096 mesures passe de 17 289/16 384 à 721/2 048. Les 1 041 pertes restent en dessous du seuil de majorité. Le découpage continu donne 2 118 503/8 405 000. À 14,25°, les 1 106 pertes sont compatibles avec la borne prévue.</p>
+<p>Pourquoi une si petite rotation peut-elle compter ? Sur le dessin de 72 mm, l’extrémité du côté horizontal monte de 72 × 64/1 025 mm, soit près de 4,5 mm. C’est plus de la moitié de l’espacement de 8 mm de la grille commune. La rotation modifie quels centres passent le contour. Le cas aligné doit ses trois mesures proches à l’empilement des rangées en diagonale. La série ne donne ni loi monotone ni angle critique universel.</p>
+<h3 id="p12">Une mesure ou un groupe ?</h3>
+<div class="matrice" tabindex="0" role="region" aria-label="Tableau 6"><table>
+<thead>
+<tr>
+<th scope="col">Rotation</th>
+<th scope="col" class="right">Groupes avec 0 perte</th>
+<th scope="col" class="right">1 perte</th>
+<th scope="col" class="right">2 pertes</th>
+<th scope="col" class="right">3 pertes</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">0°</th>
+<td class="right">0</td>
+<td class="right">0</td>
+<td class="right">0</td>
+<td class="right">1 024</td>
+</tr>
+<tr>
+<th scope="row">3,58°</th>
+<td class="right">437</td>
+<td class="right">233</td>
+<td class="right">254</td>
+<td class="right">100</td>
+</tr>
+<tr>
+<th scope="row">14,25°</th>
+<td class="right">621</td>
+<td class="right">5</td>
+<td class="right">93</td>
+<td class="right">305</td>
+</tr>
+</tbody></table></div>
+<p>À 3,58° on vérifie 233 + 2 × 254 + 3 × 100 = 1 041 pertes individuelles. À 14,25° on trouve 5 + 2 × 93 + 3 × 305 = 1 106. Malgré ces effectifs individuels voisins, le nombre de groupes à trois pertes a plus que triplé. Les trois cartes de la page montrent ces 1 024 groupes dans le carré des décalages.</p>
+<h3 id="p13">Deux reflets et dix-sept mesures d’écart</h3>
+<p>Les directions (4/5, 3/5) et (3/5, 4/5) donnent des triangles en miroir par réflexion autour de l’axe vertical, après échange des deux côtés de l’angle droit. Pour 0 &lt; x &lt; ½, cette réflexion remplace x par ½ − x et échange A avec B, C avec D. Les distances sont permutées. La réflexion conserve les aires dans le carré des décalages. Les deux proportions continues sont donc rigoureusement égales. Le calcul donne 27/100.</p>
+<p>Sur la série finie, x = (4i + 1)/256 devient (4(31 − i) + 3)/256. Cette seconde famille d’abscisses n’est pas dans la première. C’est ainsi que le tableau peut donner <strong>1 097 et 1 114</strong>. L’écart de 17 disparaît si l’on compare chaque placement à son propre reflet. Cet écart ne suffit pas à conclure à un avantage intrinsèque de l’une des deux orientations.</p>
+<h2 id="p14">Refaire le découpage exact</h2>
+<h3 id="p15">Série finie</h3>
+<p><a href="compter.py">compter.py</a> choisit x = (4i + 1)/256 et y = (4j + 2)/256 pour 0 ≤ i,j ≤ 31. Les comptes A à D ont chacun un pas entier. En notant a/c et b/c le cosinus et le sinus réduits ensemble, un point (X/256, Y/256) est retenu si</p>
+<pre><code class="language-text">U = aX + bY ≥ 0
+V = aY − bX ≥ 0
+U + V ≤ 128mc       avec m = 2L
+</code></pre>
+<p>Toutes les comparaisons sont entières. Aucune marque de la série finie ne se trouve sur un bord. En effet, X vaut 1 et Y vaut 2 modulo 4, même après les demi-décalages. Pour ces directions, l’un des entiers a,b est impair et l’autre est multiple de 4. L’un de U,V est donc impair, l’autre vaut 2 modulo 4, et leur somme est impaire. Le programme vérifie également l’absence de contact. Les distances en huitièmes sont |8N − m²| pour chaque table et |2(A + B + C + D) − m²| pour le groupe.</p>
+<h3 id="p16">Tous les décalages, pondérés par l’aire</h3>
+<p><a href="decouper.py">decouper.py</a> utilise le pas fin comme unité de longueur. Les décalages deviennent (s, t) = (2x, 2y) dans le carré unité. Ici s est une coordonnée, distincte de la somme x + y utilisée pour le cas aligné.</p>
+<ol>
+<li>Chaque point (i + s, j + t) appartient à l’une des quatre tables d’après les parités de i et j. Les deux côtés de l’angle droit ont maintenant pour longueur m. L’ensemble du triangle tient dans le disque de rayon m ≤ 9. Les indices entiers de −10 à 9 couvrent donc tout point possible.</li>
+<li>Pour un point fixé, chaque côté orienté impose une inégalité linéaire en s,t. Le signe du déterminant du côté avec le vecteur vers le point indique de quel côté de la droite se trouve le point. Les trois inégalités découpent sa région de présence dans le carré.</li>
+<li>Écarter les points de présence nulle en aire. Couper le carré par toutes les droites des inégalités utiles. Le programme garde les deux polygones de chaque coupe et forme les intersections en fractions exactes. Les régions finales sont convexes. Le signe de chaque inégalité y reste constant à l’intérieur.</li>
+<li>Compter en un point intérieur de chaque région, ici la moyenne de ses sommets. Multiplier les résultats par l’aire de cette région, puis donner un poids de ¼ à chaque table. Les côtés des polygones ont une aire nulle. Ce calcul mesure une répartition uniforme continue, sans attribuer de poids aux cas exceptionnels du bord.</li>
+<li>Vérifier que les poids valent 1 au total et que l’aire moyenne retrouvée vaut m²/8. Pour cette seconde identité, intégrer le nombre de points d’une grille de pas 1 sur toutes les translations d’un carré de pas 1 revient à additionner les aires découpées dans les carrés qui pavent le plan.</li>
+</ol>
+<p>La série comporte 2 105 régions, au maximum 313 par condition. La limite fixée à 2 048 par condition n’a jamais été atteinte.</p>
+<h3 id="p17">Lecture indépendante des nombres</h3>
+<p><a href="verifier.py">verifier.py</a> reprend les polygones de <a href="decouper.py">decouper.py</a> et traite leur géométrie comme une proposition à vérifier. Un premier contrôle coupe le triangle par les lignes horizontales de la grille. Il retrouve les colonnes admissibles entre les deux extrémités de chaque segment. Il vérifie les 45 056 mesures et un point intérieur de chacune des 2 105 régions. Deux contrôles supplémentaires portent sur les régions entières.</p>
+<ol>
+<li><strong>Raccord des régions.</strong> Chaque polygone est convexe, orienté dans le sens direct et contenu dans le carré. Toute arête intérieure doit apparaître exactement deux fois en sens opposés. Le reste doit parcourir une fois le contour complet du carré. Pour le voir, suivez une droite depuis l’extérieur en évitant les sommets. En franchissant une arête intérieure on sort d’une région et on entre dans une autre. Le nombre de régions qui couvrent le point reste donc égal à un dans le carré, hors des arêtes. Une triangulation depuis un point intérieur retrouve aussi chaque aire.</li>
+<li><strong>Présence constante à l’intérieur.</strong> Quand le décalage décrit une région P, le point d’indices (i, j) décrit la région translatée P + (i, j). On projette cette région et le triangle sur les axes horizontal, vertical et sur les trois normales aux côtés du triangle. Chaque projection donne un intervalle dont les extrêmes se lisent aux sommets. Les projections horizontale et verticale bornent d’abord tous les indices possibles. Si une des cinq projections ne se recouvre que sur une extrémité ou est disjointe, aucun point intérieur de la région translatée ne peut entrer dans le triangle. Pour tous les autres indices, le contrôle exige que les projections sur les trois normales restent entièrement dans celles du triangle. Cela place toute la région dans ses trois demi-plans. Si aucun de ces deux tests ne tranche, le programme s’arrête.</li>
+</ol>
+<p>Ce contrôle exact des intervalles n’a laissé aucune présence indécise. Le vérificateur contrôle également l’affectation unique de chaque placement fini et les deux CSV sans employer la fonction de bilan des deux premiers programmes. La preuve par diagonales et la réflexion donnent deux contrôles supplémentaires sans programme.</p>
+<p>Les positions, figures et exemples sont synthétiques. Aucun comportement humain ni aucune performance d’un instrument physique n’est inféré de ces comptes.</p>
+</main>
+<footer><a class="retour" href="index.html">← Atelier</a><a href="defi.html">Défi A4</a><a href="notice.html">Notice</a><a href="#haut">Haut de page ↑</a></footer>
+</body>
+</html>
